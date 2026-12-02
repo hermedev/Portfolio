@@ -157,10 +157,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenContact={handleOpenContact}
-      />
+      <Footer />
 
       {/* Modals */}
       <ProjectModal

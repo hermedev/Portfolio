@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, Gamepad2, ArrowUpRight, FileText, User, Mail } from 'lucide-react';
-import { MIDHUN_INFO } from '../data/portfolioData';
+import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
 
 interface NavbarProps {
   activeView: 'about' | 'games';
@@ -9,157 +8,34 @@ interface NavbarProps {
   onOpenContact: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
-  activeView,
-  onSelectView,
-  onOpenResume,
-  onOpenContact
-}) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+export const Navbar: React.FC<NavbarProps> = ({ activeView, onSelectView, onOpenResume, onOpenContact }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = (view: 'about' | 'games', id?: string) => { onSelectView(view, id); setMenuOpen(false); };
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#08090d]/95 backdrop-blur-md">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        {/* Brand */}
-        <button
-          onClick={() => onSelectView('about')}
-          className="group flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-white hover:text-cyan-400 transition-colors text-left"
-        >
-          <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:border-cyan-400 transition-colors">
-            <Gamepad2 className="w-4 h-4" />
-          </div>
-          <div>
-            <span className="font-display font-bold block leading-none">Midhun Babu</span>
-            <span className="text-[10px] font-mono text-cyan-400 font-normal">Unity Game Developer</span>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-[#080D18]/95 backdrop-blur">
+      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between px-5 sm:px-8">
+        <button onClick={() => navigate('about')} className="text-left text-base font-bold tracking-tight text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00D5FF]">
+          Midhun Babu <span className="font-normal text-slate-400">/ Unity Developer</span>
         </button>
-
-        {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 bg-slate-900/60 p-1 rounded-xl border border-slate-800">
-          <button
-            onClick={() => onSelectView('about')}
-            className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 ${
-              activeView === 'about'
-                ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-            }`}
-          >
-            <User className="w-3.5 h-3.5" />
-            <span>About Me</span>
-          </button>
-
-          <button
-            onClick={() => onSelectView('games')}
-            className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 ${
-              activeView === 'games'
-                ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-            }`}
-          >
-            <Gamepad2 className="w-3.5 h-3.5" />
-            <span>Games</span>
-          </button>
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
+          <button onClick={() => navigate('about')} className={`text-sm ${activeView === 'about' ? 'font-semibold text-[#00D5FF]' : 'text-slate-300 hover:text-slate-100'}`}>About</button>
+          <button onClick={() => navigate('games')} className={`text-sm ${activeView === 'games' ? 'font-semibold text-[#00D5FF]' : 'text-slate-300 hover:text-slate-100'}`}>Projects</button>
+          <button onClick={() => navigate('about', 'experience')} className="text-sm text-slate-300 hover:text-slate-100">Experience</button>
+          <button onClick={() => navigate('about', 'contact')} className="text-sm text-slate-300 hover:text-slate-100">Contact</button>
         </nav>
-
-        {/* Action Buttons */}
-        <div className="hidden sm:flex items-center gap-2.5">
-          <button
-            onClick={onOpenResume}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-300 bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800 hover:text-white transition-colors"
-          >
-            <FileText className="w-3.5 h-3.5 text-amber-400" />
-            Resume
-          </button>
-
-          <button
-            onClick={onOpenContact}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg shadow-sm transition-colors whitespace-nowrap"
-          >
-            Hire Me
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
+        <div className="hidden items-center gap-2 md:flex">
+          <button onClick={onOpenResume} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 px-3.5 text-sm font-medium text-slate-200 hover:bg-[#0e1625]"><FileText className="h-4 w-4" />Resume</button>
+          <button onClick={onOpenContact} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#00D5FF] px-4 text-sm font-semibold text-[#06111a] hover:bg-[#00a8cc]">Let’s talk <ArrowUpRight className="h-4 w-4" /></button>
         </div>
-
-        {/* Mobile View Toggle & Menu */}
-        <div className="flex md:hidden items-center gap-1.5">
-          <button
-            onClick={() => onSelectView(activeView === 'about' ? 'games' : 'about')}
-            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-900 border border-slate-800 text-cyan-400 flex items-center gap-1"
-          >
-            {activeView === 'about' ? <Gamepad2 className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
-            <span>{activeView === 'about' ? 'Games' : 'About Me'}</span>
-          </button>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 text-slate-400 hover:text-white"
-            aria-label="Toggle mobile menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+        <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:bg-[#0e1625] md:hidden">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       </div>
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-800 bg-[#0c0e14] px-4 pt-3 pb-5 space-y-3">
-          <div className="grid grid-cols-2 gap-2 pb-2 border-b border-slate-800">
-            <button
-              onClick={() => {
-                onSelectView('about');
-                setMobileMenuOpen(false);
-              }}
-              className={`py-2 px-3 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 ${
-                activeView === 'about'
-                  ? 'bg-cyan-500 text-slate-950'
-                  : 'bg-slate-900 text-slate-300'
-              }`}
-            >
-              <User className="w-3.5 h-3.5" />
-              <span>About Me</span>
-            </button>
-
-            <button
-              onClick={() => {
-                onSelectView('games');
-                setMobileMenuOpen(false);
-              }}
-              className={`py-2 px-3 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 ${
-                activeView === 'games'
-                  ? 'bg-cyan-500 text-slate-950'
-                  : 'bg-slate-900 text-slate-300'
-              }`}
-            >
-              <Gamepad2 className="w-3.5 h-3.5" />
-              <span>Games</span>
-            </button>
-          </div>
-
-          <div className="pt-1 flex flex-col gap-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenResume();
-              }}
-              className="w-full py-2.5 text-center text-xs font-medium text-slate-300 bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-center gap-1.5"
-            >
-              <FileText className="w-3.5 h-3.5 text-amber-400" />
-              <span>View Resume / CV</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenContact();
-              }}
-              className="w-full py-2.5 text-center text-xs font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg flex items-center justify-center gap-1.5"
-            >
-              <Mail className="w-3.5 h-3.5" />
-              <span>Contact / Hire Me</span>
-            </button>
-          </div>
-        </div>
-      )}
+      {menuOpen && <nav aria-label="Mobile navigation" className="space-y-1 border-t border-slate-800 bg-[#080D18] px-5 py-4 md:hidden">
+        <button onClick={() => navigate('about')} className="block min-h-11 w-full rounded-lg px-3 text-left text-sm font-medium text-slate-200 hover:bg-[#0e1625]">About</button>
+        <button onClick={() => navigate('games')} className="block min-h-11 w-full rounded-lg px-3 text-left text-sm font-medium text-slate-200 hover:bg-[#0e1625]">Projects</button>
+        <button onClick={() => navigate('about', 'experience')} className="block min-h-11 w-full rounded-lg px-3 text-left text-sm font-medium text-slate-200 hover:bg-[#0e1625]">Experience</button>
+        <button onClick={() => navigate('about', 'contact')} className="block min-h-11 w-full rounded-lg px-3 text-left text-sm font-medium text-slate-200 hover:bg-[#0e1625]">Contact</button>
+        <div className="flex gap-2 pt-2"><button onClick={() => { setMenuOpen(false); onOpenResume(); }} className="min-h-11 flex-1 rounded-lg border border-slate-700 text-sm font-medium text-slate-200">Resume</button><button onClick={() => { setMenuOpen(false); onOpenContact(); }} className="min-h-11 flex-1 rounded-lg bg-[#00D5FF] text-sm font-semibold text-[#06111a]">Let’s talk</button></div>
+      </nav>}
     </header>
   );
 };

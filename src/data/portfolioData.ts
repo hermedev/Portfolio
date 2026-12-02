@@ -39,7 +39,7 @@ export const MIDHUN_INFO = {
   name: "Midhun Babu B",
   handle: "hermedev",
   title: "Unity Game Developer",
-  tagline: "Unity developer focused on gameplay systems, multiplayer features, and playable WebGL/mobile projects.",
+  tagline: "Unity developer focused on gameplay systems, multiplayer features, and mobile games.",
   phone: "+91 7560855307",
   email: "midhun123tvm@gmail.com",
   location: "Trivandrum, Kerala, India",
@@ -47,8 +47,7 @@ export const MIDHUN_INFO = {
   github: "https://github.com/hermedev",
   photo: asset("assets/midhun/midhun_photo.jpg"),
   resumePdf: asset('MIDHUN_BABU_Resume.pdf'),
-  experienceYears: '1.5+ Years',
-  summary: "Unity Game Developer with experience across mobile, WebGL, and multiplayer game projects. Comfortable building gameplay systems, UI flow, networked features, and performance-minded Unity scenes using C#."
+  summary: "Unity Game Developer with nearly 2 years of experience building 2D and 3D games for mobile and WebGL. I focus on multiplayer systems and performance optimization, with studio work spanning networked board-game flow, MMORPG features, and mobile delivery gameplay."
 };
 
 export const PROJECTS: Project[] = [
@@ -57,22 +56,23 @@ export const PROJECTS: Project[] = [
     title: "Tokyo Ludo",
     category: "Studio Project",
     company: "Carina Softlabs Inc.",
-    tagline: "Multiplayer board game work focused on turn flow, UI, Photon networking, and connection stability.",
+    tagline: "Multiplayer board game systems, from Photon Fusion migration to turn flow and reconnect handling.",
     genre: "Multiplayer Board Game",
     platforms: ["Mobile", "Multiplayer"],
     techStack: ["Unity", "C#", "Photon Fusion", "Photon PUN", "UI"],
     image: asset("assets/images/tokyo_ludo_gameplay_1791381401710.jpg"),
     featured: true,
-    overview: "Tokyo Ludo is a multiplayer mobile board game developed at Carina Softlabs Inc. My work covered gameplay flow, UI screens, turn handling, and Photon networking tasks during the move from Photon PUN toward Photon Fusion.",
+    overview: "Tokyo Ludo is a multiplayer mobile board game developed at Carina Softlabs Inc. I worked on migrating multiplayer architecture from Photon PUN Master Client to Photon Fusion Shared Mode, including networked state synchronization, session management, and reconnection handling.",
     keyContributions: [
-      "Worked on Photon PUN to Photon Fusion migration tasks, including session flow and networked state handling.",
-      "Built and refined UI/gameplay flow for turns, pawn movement, and player feedback.",
-      "Debugged connection, turn-order, and sync issues during multiplayer testing."
+      "Migrated multiplayer architecture from Photon PUN Master Client to Photon Fusion Shared Mode.",
+      "Redesigned networked state synchronization and session management, including reconnection handling.",
+      "Built game UI and gameplay flow, including turn management and state transitions.",
+      "Fixed multiplayer bugs and improved session stability during testing."
     ],
     architectureHighlights: [
       {
         title: "Multiplayer Turn Flow",
-        description: "Handled dice roll, pawn movement, turn change, and reconnect-related state across Photon sessions."
+        description: "Worked on turn management and networked gameplay state across Photon sessions, including reconnection flow."
       },
       {
         title: "UI and State Feedback",
@@ -89,7 +89,7 @@ export const PROJECTS: Project[] = [
     title: "Warvox",
     category: "Studio Project",
     company: "Carina Softlabs Inc.",
-    tagline: "MMORPG feature work across PvP systems, dungeon flow, voice chat, and gameplay balancing.",
+    tagline: "MMORPG systems spanning guild PvP, zone-based dungeon instancing, proximity voice, and combat iteration.",
     genre: "MMORPG / PvP Fantasy",
     platforms: ["PC", "Mobile", "Multiplayer"],
     techStack: ["Unity", "C#", "Mirror", "Photon", "URP", "VFX/SFX"],
@@ -98,9 +98,10 @@ export const PROJECTS: Project[] = [
     overview: "Warvox is a fantasy MMORPG project at Carina Softlabs Inc. I contributed to PvP gameplay features, dungeon-related systems, proximity voice chat integration, and iteration on weapon skills.",
     keyContributions: [
       "Worked on Governor and Castle PvP features, including contract setup, defense rules, and validation logic.",
-      "Implemented dungeon flow tasks for separating parties into their own gameplay spaces.",
-      "Integrated proximity voice chat and tested audio behavior during multiplayer sessions.",
-      "Adjusted weapon skill values, animation triggers, VFX, and SFX based on gameplay testing."
+      "Built Governor and Castle PvP systems, including contract creation, defense terms, and validation.",
+      "Implemented zone-based dungeon instancing for party gameplay.",
+      "Integrated a proximity-based voice chat system.",
+      "Worked on weapon skill balancing and VFX/SFX integration."
     ],
     architectureHighlights: [
       {
@@ -122,7 +123,7 @@ export const PROJECTS: Project[] = [
     title: "Cheezy Wheelz",
     category: "Studio Project",
     company: "Carina Softlabs Inc.",
-    tagline: "3D delivery game work covering motorcycle controls, delivery flow, AI traffic, GPS, and mobile optimization.",
+    tagline: "Mobile open-world delivery gameplay, motorcycle handling, traffic AI, navigation, and performance work.",
     genre: "3D Open-World Delivery",
     platforms: ["Mobile", "3D Physics"],
     techStack: ["Unity", "C#", "Vehicle Physics", "AI", "NavMesh", "Addressables"],
@@ -130,20 +131,20 @@ export const PROJECTS: Project[] = [
     featured: true,
     overview: "Cheezy Wheelz is a mobile 3D food delivery game. My work focused on the delivery loop, motorcycle control feel, AI traffic/pedestrian behavior, minimap navigation, and mobile performance improvements.",
     keyContributions: [
-      "Built delivery mission flow with pickup, route guidance, timers, completion, and rewards.",
-      "Tuned motorcycle controls using an existing vehicle physics setup, including wheelie and drift feel.",
-      "Worked on AI traffic and pedestrian movement with route variation and intersection checks.",
-      "Added GPS/minimap guidance for delivery routes.",
-      "Improved mobile performance with object pooling, Addressables, and scene optimization."
+      "Built a time-based delivery loop where delivery time and food temperature determine rewards.",
+      "Extended a third-party motorcycle physics package with wheelie and drift mechanics.",
+      "Developed pedestrian and traffic systems with intersection detection and dynamic path variation.",
+      "Designed a real-time GPS and minimap navigation system for delivery routes.",
+      "Optimized mobile performance with object pooling, Addressables, and dynamic NavMesh management."
     ],
     architectureHighlights: [
       {
         title: "Delivery Gameplay Loop",
-        description: "Connected pickup, navigation, delivery timing, reward calculation, and result feedback into one playable loop."
+        description: "Connected pickup, route guidance, delivery time and food temperature to the reward outcome."
       },
       {
         title: "Mobile Scene Optimization",
-        description: "Used pooling and asset loading improvements to keep city gameplay more stable on mobile."
+        description: "Applied object pooling, Addressables, and dynamic NavMesh management to the mobile project."
       }
     ],
     links: [
@@ -319,7 +320,7 @@ export const WORK_HISTORY: Experience[] = [
   {
     role: "Unity Game Developer",
     company: "Carina Softlabs Inc",
-    period: "11/2024 - Present",
+    period: "November 2024 - August 2026",
     location: "Indore, India",
     type: "Work",
     summary: "Worked as a Unity Game Developer on commercial mobile, multiplayer, and 3D gameplay projects.",

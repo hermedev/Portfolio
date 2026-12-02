@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, Mail, MapPin, Github, Linkedin, Gamepad2, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { MIDHUN_INFO } from '../data/portfolioData';
 
 interface HeroProps {
@@ -9,125 +9,36 @@ interface HeroProps {
   onNavigateToSection?: (sectionId: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onViewGames }) => {
-  return (
-    <section id="about" className="relative py-14 sm:py-20 bg-engine-grid border-b border-slate-800/80 overflow-hidden">
-      {/* Subtle calm ambient lighting */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[320px] bg-cyan-500/5 blur-[120px] pointer-events-none rounded-full" />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Photo & Identity Column */}
-          <div className="lg:col-span-4 flex flex-col items-center sm:items-start lg:items-center">
-            {/* Photo */}
-            <div className="relative group">
-              <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden bg-slate-900 border-2 border-cyan-500/40 shadow-2xl shadow-cyan-950/20 relative z-10">
-                <img
-                  src={MIDHUN_INFO.photo}
-                  alt={MIDHUN_INFO.name}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="absolute -inset-2 bg-gradient-to-r from-cyan-500/10 to-blue-600/10 rounded-2xl blur-lg -z-0" />
-            </div>
-          </div>
-
-          {/* Bio & Intro Details */}
-          <div className="lg:col-span-8 space-y-5 text-center sm:text-left">
-            <div className="space-y-2">
-              <span className="text-xs font-mono text-cyan-400 tracking-wider uppercase block">
-                Hello, I'm
-              </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white tracking-tight">
-                {MIDHUN_INFO.name}
-              </h1>
-              <p className="text-lg sm:text-xl text-cyan-400 font-semibold font-display">
-                Unity Game Developer &middot; Mobile &amp; WebGL Specialist
-              </p>
-            </div>
-
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-              {MIDHUN_INFO.summary}
-            </p>
-
-            <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-mono text-slate-400">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-900 border border-slate-800 rounded text-slate-300">
-                <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                <span>{MIDHUN_INFO.location}</span>
-              </span>
-            </div>
-
-            {/* Primary Action Buttons */}
-            <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3">
-              {onViewGames ? (
-                <button
-                  onClick={onViewGames}
-                  className="px-5 py-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold rounded-lg shadow-lg shadow-cyan-950/40 transition-colors inline-flex items-center gap-2 text-xs hover-lift"
-                >
-                  <Gamepad2 className="w-3.5 h-3.5" />
-                  <span>View Games</span>
-                </button>
-              ) : (
-                <a
-                  href="#games"
-                  className="px-5 py-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold rounded-lg shadow-lg shadow-cyan-950/40 transition-colors inline-flex items-center gap-2 text-xs hover-lift"
-                >
-                  <Gamepad2 className="w-3.5 h-3.5" />
-                  <span>View Games</span>
-                </a>
-              )}
-
-              <button
-                onClick={onOpenResume}
-                className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold rounded-lg transition-colors inline-flex items-center gap-2 text-xs hover-lift"
-              >
-                <FileText className="w-3.5 h-3.5 text-amber-400" />
-                <span>View CV / Resume</span>
-              </button>
-
-              <button
-                onClick={onOpenContact}
-                className="px-4 py-2.5 text-slate-300 hover:text-white text-xs font-semibold transition-colors inline-flex items-center gap-1"
-              >
-                <span>Hire Me</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Key profile links */}
-            <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-mono text-slate-400">
-              <a
-                href={`mailto:${MIDHUN_INFO.email}`}
-                className="hover:text-cyan-400 transition-colors flex items-center gap-1.5"
-              >
-                <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Email</span>
-              </a>
-
-              <a
-                href={MIDHUN_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-cyan-400 transition-colors flex items-center gap-1.5"
-              >
-                <Github className="w-3.5 h-3.5 text-slate-300" />
-                <span>GitHub</span>
-              </a>
-
-              <a
-                href={MIDHUN_INFO.linkedIn}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-cyan-400 transition-colors flex items-center gap-1.5"
-              >
-                <Linkedin className="w-3.5 h-3.5 text-blue-400" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
-          </div>
+export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onViewGames }) => (
+  <section id="about" className="relative overflow-hidden border-b border-slate-800 bg-[#080D18] py-16 sm:py-24 lg:py-28">
+    <div className="absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#00D5FF]/10 blur-3xl opacity-70" />
+    <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.35fr_.65fr] lg:gap-16">
+      <div className="order-2 space-y-7 lg:order-1">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#00D5FF]">
+          <span className="h-2 w-2 rounded-full bg-[#00D5FF]" /> Unity Game Developer <span className="text-slate-500">/</span> C#
+        </div>
+        <div className="space-y-4">
+          <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-100 sm:text-5xl lg:text-6xl">I build gameplay systems for Unity games.</h1>
+          <p className="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">I’m Midhun Babu, a Unity developer working across multiplayer features, mobile gameplay, and 2D/3D systems. My recent studio work includes Tokyo Ludo, Warvox, and Cheezy Wheelz.</p>
+        </div>
+        <div className="flex flex-wrap gap-3 pt-1">
+          {onViewGames ? <button onClick={onViewGames} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#00D5FF] px-5 text-sm font-semibold text-[#06111a] transition-colors hover:bg-[#00a8cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]">Explore my work <ArrowDown className="h-4 w-4" /></button> : null}
+          <button onClick={onOpenResume} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-700 bg-[#0e1625] px-5 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]"><FileText className="h-4 w-4" /> Resume</button>
+          <button onClick={onOpenContact} className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold text-[#00D5FF] hover:text-[#00a8cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]">Get in touch <ArrowUpRight className="h-4 w-4" /></button>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-slate-800 pt-5 text-sm text-slate-300">
+          <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-[#00D5FF]" />{MIDHUN_INFO.location}</span>
+          <a href={MIDHUN_INFO.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#00D5FF]"><Github className="h-4 w-4" />GitHub</a>
+          <a href={MIDHUN_INFO.linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#00D5FF]"><Linkedin className="h-4 w-4" />LinkedIn</a>
+          <a href={`mailto:${MIDHUN_INFO.email}`} className="inline-flex items-center gap-2 hover:text-[#00D5FF]"><Mail className="h-4 w-4" />Email</a>
         </div>
       </div>
-    </section>
-  );
-};
-
+      <div className="order-1 mx-auto w-full max-w-sm lg:order-2">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#111c2e] shadow-xl shadow-black/30">
+          <img src={MIDHUN_INFO.photo} alt={MIDHUN_INFO.name} className="h-full w-full object-cover object-top" />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111a15]/80 to-transparent p-5 pt-16 text-sm font-medium text-white">Gameplay · Multiplayer · Mobile</div>
+        </div>
+      </div>
+    </div>
+  </section>
+);

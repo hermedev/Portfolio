@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Gamepad2, Youtube, Globe, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, Gamepad2, Play } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 
 interface ProjectsSectionProps {
@@ -11,195 +11,50 @@ interface ProjectsSectionProps {
 
 type Filter = 'All' | 'Studio Games' | 'Multiplayer' | 'WebGL / Playable' | '3D Games' | '2D Games';
 
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
-  onSelectProject,
-  onOpenVideo,
-  onViewAllGames,
-  isTeaser = false
-}) => {
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject, onOpenVideo, onViewAllGames, isTeaser = false }) => {
   const [selectedFilter, setSelectedFilter] = useState<Filter>('All');
-
-  // In teaser mode, show the strongest professional work first.
-  const displayProjects = isTeaser
-    ? PROJECTS.slice(0, 3)
-    : PROJECTS.filter((p) => {
-        if (selectedFilter === 'All') return true;
-        if (selectedFilter === 'Studio Games') return p.category === 'Studio Project';
-        if (selectedFilter === 'Multiplayer') {
-          return p.platforms.includes('Multiplayer') || p.techStack.some(t => t.toLowerCase().includes('fusion') || t.toLowerCase().includes('pun') || t.toLowerCase().includes('mirror'));
-        }
-        if (selectedFilter === 'WebGL / Playable') {
-          return p.platforms.some(plat => plat.toLowerCase().includes('webgl')) || p.links.some(l => l.type === 'webgl' || l.type === 'unityplay');
-        }
-        if (selectedFilter === '3D Games') {
-          return p.genre.includes('3D') || p.platforms.includes('3D Physics');
-        }
-        if (selectedFilter === '2D Games') {
-          return p.genre.includes('2D') || p.platforms.includes('2D Platformer');
-        }
-        return true;
-      });
-
-  return (
-    <section id="games" className="py-14 sm:py-20 bg-[#090a0f] border-b border-slate-800/80">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800/80">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-wider">
-              <Gamepad2 className="w-4 h-4" />
-              <span>{isTeaser ? 'Featured Work' : 'Projects'}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold font-display text-white tracking-tight">
-              {isTeaser ? 'Professional Projects' : 'Games & Prototypes'}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-xl">
-              A focused look at Unity work across studio projects, playable WebGL builds, and learning prototypes.
-            </p>
-          </div>
-
-          {/* Filter Bar (Only in full view) */}
-          {!isTeaser ? (
-            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-lg shrink-0">
-              {(['All', 'Studio Games', 'Multiplayer', 'WebGL / Playable', '3D Games', '2D Games'] as Filter[]).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setSelectedFilter(tab)}
-                  className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                    selectedFilter === tab
-                      ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-          ) : (
-            onViewAllGames && (
-              <button
-                onClick={onViewAllGames}
-                className="px-4 py-2 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs rounded-lg transition-colors flex items-center gap-1.5 shadow-md"
-              >
-                <span>View All Projects</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )
-          )}
+  const projects = isTeaser ? PROJECTS.filter(p => p.category === 'Studio Project') : PROJECTS.filter(p => {
+    if (selectedFilter === 'All') return true;
+    if (selectedFilter === 'Studio Games') return p.category === 'Studio Project';
+    if (selectedFilter === 'Multiplayer') return p.platforms.includes('Multiplayer') || p.techStack.some(t => /fusion|pun|mirror/i.test(t));
+    if (selectedFilter === 'WebGL / Playable') return p.platforms.some(plat => /webgl/i.test(plat)) || p.links.some(l => l.type === 'webgl' || l.type === 'unityplay');
+    if (selectedFilter === '3D Games') return p.genre.includes('3D') || p.platforms.includes('3D Physics');
+    if (selectedFilter === '2D Games') return p.genre.includes('2D') || p.platforms.includes('2D Platformer');
+    return true;
+  });
+  const studioWork = projects.filter(p => p.category === 'Studio Project');
+  const personalWork = projects.filter(p => p.category !== 'Studio Project');
+  const renderCard = (project: typeof PROJECTS[number]) => {
+    const playable = project.links.find(l => l.type === 'webgl' || l.type === 'unityplay');
+    const video = project.links.find(l => l.type === 'youtube');
+    return <article key={project.id} className="group overflow-hidden rounded-xl border border-slate-800 bg-[#0e1625] transition-shadow hover:shadow-lg hover:shadow-black/30">
+      <button onClick={() => onSelectProject(project.id)} aria-label={`Read ${project.title} project details`} className="block w-full cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#00D5FF]">
+        <div className="relative aspect-[16/9] overflow-hidden bg-[#111c2e]">
+          <img src={project.image} alt={`${project.title} gameplay`} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+          <span className="absolute left-4 top-4 rounded-full bg-[#0e1625]/95 px-3 py-1 text-xs font-semibold text-slate-100">{project.category === 'Studio Project' ? 'Studio work' : project.category === 'Prototype' ? 'Prototype' : 'Personal project'}</span>
         </div>
-
-        {/* Games Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayProjects.map((project) => {
-            const youtubeLink = project.links.find(l => l.type === 'youtube');
-            const webglLink = project.links.find(l => l.type === 'webgl' || l.type === 'unityplay');
-
-            return (
-              <div
-                key={project.id}
-                className="group bg-[#0c0e14] border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition-all duration-200 flex flex-col justify-between shadow-lg"
-              >
-                {/* Media Image */}
-                <div
-                  className="relative aspect-[16/10] overflow-hidden bg-slate-950 cursor-pointer"
-                  onClick={() => onSelectProject(project.id)}
-                >
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c0e14] via-transparent to-transparent opacity-80" />
-
-                  {/* Clean unboxed tag on image bottom */}
-                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-cyan-400 font-semibold truncate max-w-[70%]">{project.genre}</span>
-                    <span className="text-slate-300 text-[10px] bg-black/70 px-2 py-0.5 rounded border border-slate-800/60">{project.platforms[0]}</span>
-                  </div>
-                </div>
-
-                {/* Body Content */}
-                <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1.5">
-                    {/* Unboxed category / company */}
-                    <div className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-                      <span className={project.category === 'Studio Project' ? 'text-cyan-400 font-medium' : 'text-slate-400'}>
-                        {project.company || project.category}
-                      </span>
-                    </div>
-
-                    <h3
-                      onClick={() => onSelectProject(project.id)}
-                      className="text-base font-bold font-display text-white group-hover:text-cyan-400 transition-colors cursor-pointer"
-                    >
-                      {project.title}
-                    </h3>
-                    <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
-                      {project.tagline}
-                    </p>
-                  </div>
-
-                  {/* Tech stack */}
-                  <div className="pt-2 border-t border-slate-800/80 space-y-3">
-                    <div className="flex flex-wrap gap-1">
-                      {project.techStack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 bg-slate-900 border border-slate-800 text-slate-400 rounded text-[10px] font-mono"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.techStack.length > 3 && (
-                        <span className="text-[10px] text-slate-500 font-mono self-center">
-                          +{project.techStack.length - 3}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Direct Action Buttons */}
-                    <div className="flex items-center gap-2 pt-1">
-                      {/* Play WebGL Button */}
-                      {webglLink && (
-                        <a
-                          href={webglLink.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 py-1.5 px-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded text-xs flex items-center justify-center gap-1.5 transition-colors shadow-sm"
-                        >
-                          <Globe className="w-3.5 h-3.5" />
-                          <span>Play WebGL</span>
-                        </a>
-                      )}
-
-                      {/* Watch Video Button */}
-                      {youtubeLink && !webglLink && (
-                        <button
-                          onClick={() => onOpenVideo(youtubeLink.url, project.title)}
-                          className="flex-1 py-1.5 px-2.5 bg-red-600/90 hover:bg-red-500 text-white font-semibold rounded text-xs flex items-center justify-center gap-1.5 transition-colors"
-                        >
-                          <Youtube className="w-3.5 h-3.5" />
-                          <span>Watch Video</span>
-                        </button>
-                      )}
-
-                      {/* Details Button */}
-                      <button
-                        onClick={() => onSelectProject(project.id)}
-                        className={`py-1.5 px-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-medium rounded transition-colors ${
-                          !webglLink && !youtubeLink ? 'w-full' : ''
-                        }`}
-                      >
-                        <span>Details</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        <div className="space-y-3 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-xl font-bold tracking-tight text-slate-100">{project.title}</h3><span className="text-sm text-slate-400">{project.genre}</span></div>
+          {project.company && <p className="text-sm font-medium text-[#00D5FF]">{project.company}</p>}
+          <p className="text-sm leading-6 text-slate-300">{project.tagline}</p>
+          <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs font-medium text-slate-400">{project.techStack.slice(0, 4).map(t => <span key={t}>{t}</span>)}</div>
         </div>
+      </button>
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-800 px-5 py-4 sm:px-6">
+        {playable && <a href={playable.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#00D5FF] px-4 text-sm font-semibold text-[#06111a] hover:bg-[#00a8cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]"><Play className="h-4 w-4" />Play project</a>}
+        {video && <button onClick={() => onOpenVideo(video.url, project.title)} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#00D5FF] px-4 text-sm font-semibold text-[#06111a] hover:bg-[#00a8cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]"><Play className="h-4 w-4" />Watch gameplay</button>}
+        <button onClick={() => onSelectProject(project.id)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 px-4 text-sm font-medium text-slate-200 hover:bg-slate-800">Project details <ArrowUpRight className="h-4 w-4" /></button>
+        {project.category === 'Studio Project' && <span className="ml-auto text-xs text-slate-400">Studio project · limited public material</span>}
       </div>
-    </section>
-  );
+    </article>;
+  };
+  return <section id="games" className="scroll-mt-20 border-b border-slate-800 bg-[#0e1625] py-16 sm:py-24">
+    <div className="mx-auto max-w-6xl space-y-10 px-5 sm:px-8">
+      <div className="flex flex-col gap-5 border-b border-slate-800 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-3"><div className="flex items-center gap-2 text-sm font-semibold text-[#00D5FF]"><Gamepad2 className="h-4 w-4" />Selected work</div><h2 className="text-3xl font-bold tracking-tight text-slate-100 sm:text-4xl">{isTeaser ? 'Games I’ve worked on' : 'Projects & prototypes'}</h2><p className="max-w-2xl text-base leading-7 text-slate-300">Studio gameplay work and personal Unity projects. Open a project for the technical breakdown.</p></div>
+        {!isTeaser && <div className="flex flex-wrap gap-2" aria-label="Filter projects">{(['All', 'Studio Games', 'Multiplayer', 'WebGL / Playable', '3D Games', '2D Games'] as Filter[]).map(tab => <button key={tab} aria-pressed={selectedFilter === tab} onClick={() => setSelectedFilter(tab)} className={`min-h-10 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF] ${selectedFilter === tab ? 'bg-[#00D5FF] text-[#06111a]' : 'border border-slate-700 bg-[#0e1625] text-slate-300 hover:bg-slate-800'}`}>{tab}</button>)}</div>}
+      </div>
+      {isTeaser ? <><div className="grid grid-cols-1 gap-6 md:grid-cols-2">{studioWork.map(renderCard)}</div><div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-[#111c2e] p-5 sm:p-6"><p className="text-sm leading-6 text-slate-300">Studio projects have limited public code and gameplay links. Open a case study to see my role and the systems I worked on.</p>{onViewAllGames && <button onClick={onViewAllGames} className="min-h-11 shrink-0 rounded-lg border border-slate-700 bg-[#0e1625] px-4 text-sm font-semibold text-slate-200 hover:bg-slate-800">See personal projects <ArrowUpRight className="ml-1 inline h-4 w-4" /></button>}</div></> : selectedFilter === 'All' ? <div className="space-y-12"><div className="space-y-5"><h3 className="text-xl font-bold text-slate-100">Studio work</h3><div className="grid grid-cols-1 gap-6 md:grid-cols-2">{studioWork.map(renderCard)}</div></div><div className="space-y-5"><h3 className="text-xl font-bold text-slate-100">Personal projects &amp; prototypes</h3><div className="grid grid-cols-1 gap-6 md:grid-cols-2">{personalWork.map(renderCard)}</div></div></div> : <div className="grid grid-cols-1 gap-6 md:grid-cols-2">{projects.map(renderCard)}</div>}
+    </div>
+  </section>;
 };
