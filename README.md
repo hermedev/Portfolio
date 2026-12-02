@@ -1,56 +1,32 @@
-# Midhun Babu B — Unity Game Developer Portfolio
+# Midhun Babu B — Unity Game Developer
+
+Personal portfolio for my Unity and C# work across multiplayer systems, gameplay programming, and mobile games.
 
 [![Deploy to GitHub Pages](https://github.com/hermedev/Portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/hermedev/Portfolio/actions/workflows/deploy.yml)
 
-🎮 **[View Live Portfolio →](https://hermedev.github.io/Portfolio/)**
+**[View the portfolio](https://hermedev.github.io/Portfolio/)**
 
----
+## What’s in the portfolio
 
-## About
+- **Studio work:** Tokyo Ludo, Warvox, and Cheezy Wheelz, with project summaries and my contributions.
+- **Personal projects:** Unity prototypes and playable WebGL projects.
+- **Technical experience:** C#, Unity gameplay, Photon Fusion, Photon PUN, Mirror, and mobile optimization.
+- **Contact:** Resume, email, GitHub, and LinkedIn.
 
-Personal portfolio website showcasing my work as a **Unity Game Developer** — featuring studio projects, indie games, WebGL demos, and prototypes built with Unity & C#.
+## Featured projects
 
-## Featured Projects
-
-| Project | Type | Tech Stack |
-|---------|------|------------|
-| **Tokyo Ludo** | Multiplayer Board Game | Unity, C#, Photon Fusion, Photon PUN |
-| **Warvox** | MMORPG / PvP Fantasy | Unity, C#, Mirror, URP, VFX |
-| **Cheezy Wheelz** | 3D Open-World Delivery | Unity, C#, Vehicle Physics, NavMesh, Addressables |
-| **2048 Game** | 2D Board Puzzle (WebGL) | Unity, C#, WebGL, PlayerPrefs |
-| **KillZone** | 2D Action Platformer | Unity, C#, 2D Physics, Animation |
-| **Driving Master** | 3D Vehicle Simulator | Unity, C#, WheelCollider |
-
-## Tech Stack
-
-- **Frontend**: React 19, TypeScript, Tailwind CSS v4, Framer Motion
-- **Build**: Vite 8
-- **Deployment**: GitHub Pages via GitHub Actions
-
-## Development
-
-```bash
-# Install dependencies
-npm install
-
-# Start dev server
-npm run dev
-
-# Production build
-npm run build
-
-# Preview build
-npm run preview
-```
+| Project | Focus | Highlights |
+| --- | --- | --- |
+| **Tokyo Ludo** | Multiplayer board game | Photon Fusion migration, session flow, turn management |
+| **Warvox** | MMORPG | PvP systems, dungeon instancing, proximity voice chat |
+| **Cheezy Wheelz** | Mobile delivery game | Vehicle handling, traffic AI, navigation, optimization |
+| **2048** | WebGL puzzle | Grid logic, input handling, scoring |
+| **KillZone** | 2D action platformer | Player movement, weapons, enemy behavior |
+| **Driving Master** | 3D parking game | Vehicle physics, parking validation, level progression |
 
 ## Contact
 
-- 📧 **Email**: midhun123tvm@gmail.com
-- 💼 **LinkedIn**: [Midhun Babu](https://www.linkedin.com/in/midhun-babu-2a3749276/)
-- 🐙 **GitHub**: [hermedev](https://github.com/hermedev)
-- 📍 **Location**: Trivandrum, Kerala, India
-
----
-
-Built with ❤️ by Midhun Babu B
-
+- **Email:** [midhun123tvm@gmail.com](mailto:midhun123tvm@gmail.com)
+- **LinkedIn:** [Midhun Babu](https://www.linkedin.com/in/midhun-babu-2a3749276/)
+- **GitHub:** [hermedev](https://github.com/hermedev)
+- **Location:** Trivandrum, Kerala, India
