@@ -21,6 +21,7 @@ Personal portfolio for my Unity and C# work across multiplayer systems, gameplay
 | **Warvox** | MMORPG | PvP systems, dungeon instancing, proximity voice chat |
 | **Cheezy Wheelz** | Mobile delivery game | Vehicle handling, traffic AI, navigation, optimization |
 | **2048** | WebGL puzzle | Grid logic, input handling, scoring |
+| **Pen Fight** | Physics-based party game | Pen-flick controls, bot opponents, local pass-and-play |
 | **KillZone** | 2D action platformer | Player movement, weapons, enemy behavior |
 | **Driving Master** | 3D parking game | Vehicle physics, parking validation, level progression |
 

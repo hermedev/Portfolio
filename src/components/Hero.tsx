@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FileText, Github, Mail, MapPin } from 'lucide-react';
 import { MIDHUN_INFO } from '../data/portfolioData';
+import { LinkedInIcon } from './icons/LinkedInIcon';
 
 interface HeroProps {
   onOpenContact: () => void;
@@ -29,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onViewG
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-slate-800 pt-5 text-sm text-slate-300">
           <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-[#00D5FF]" />{MIDHUN_INFO.location}</span>
           <a href={MIDHUN_INFO.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#00D5FF]"><Github className="h-4 w-4" />GitHub</a>
-          <a href={MIDHUN_INFO.linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#00D5FF]"><Linkedin className="h-4 w-4" />LinkedIn</a>
+          <a href={MIDHUN_INFO.linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#00D5FF]"><LinkedInIcon className="h-4 w-4" />LinkedIn</a>
           <a href={`mailto:${MIDHUN_INFO.email}`} className="inline-flex items-center gap-2 hover:text-[#00D5FF]"><Mail className="h-4 w-4" />Email</a>
         </div>
       </div>

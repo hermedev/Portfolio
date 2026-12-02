@@ -175,8 +175,40 @@ export const PROJECTS: Project[] = [
       }
     ],
     links: [
-      { label: "Play WebGL Game", url: "https://rerwqef.github.io/2024-WebGame/", type: "webgl" },
-      { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
+      { label: "Play 2048", url: "https://hermedev.github.io/2048-puzzle-play/", type: "webgl" },
+      { label: "Source Code", url: "https://github.com/hermedev/2048-puzzle", type: "github" }
+    ]
+  },
+  {
+    id: "pen-fight",
+    title: "Pen Fight",
+    category: "Indie / WebGL",
+    tagline: "A physics-based pen-flick duel: pull back to aim, then knock rivals off a classroom desk.",
+    genre: "Physics-based party game",
+    platforms: ["WebGL / Browser", "Desktop & Mobile"],
+    techStack: ["Unity", "C#", "Rigidbody Physics", "Input System", "Bot AI"],
+    image: asset("assets/midhun/pen_fight.png"),
+    featured: false,
+    overview: "Pen Fight is a Unity WebGL game about flicking pens across a classroom desk. Matches support 2–4 pens, solo play against bots, or local pass-and-play. Players pull back with a mouse or touch input to aim and set shot strength; the last pen on the desk wins. Bot opponents offer selectable difficulty levels.",
+    keyContributions: [
+      "Implemented pull-back aiming and shot-strength control for mouse and touch input.",
+      "Built Rigidbody-based pen movement, desk collisions, and turn resolution.",
+      "Added 2–4 player match setup, local pass-and-play, eliminations, and win detection.",
+      "Developed bot shot planning with selectable difficulty levels."
+    ],
+    architectureHighlights: [
+      {
+        title: "Aim and Flick Controls",
+        description: "Drag away from a pen to set shot direction and strength, then release to apply the physics-driven shot."
+      },
+      {
+        title: "Match and Bot Flow",
+        description: "The match manager advances turns, tracks pens that leave the desk, and ends when one remains; bots plan shots at configurable difficulty."
+      }
+    ],
+    links: [
+      { label: "Play Pen Fight", url: "https://hermedev.github.io/Pen-Fight-Play/", type: "webgl" },
+      { label: "Source Code", url: "https://github.com/hermedev/Pen-Fight", type: "github" }
     ]
   },
   {
@@ -233,6 +265,7 @@ export const PROJECTS: Project[] = [
       { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
     ]
   },
+  /*
   {
     id: "brick-breaker",
     title: "Brick Breaker",
@@ -260,6 +293,7 @@ export const PROJECTS: Project[] = [
       { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
     ]
   },
+  */
   {
     id: "rubiks-cube",
     title: "Rubik's Cube 3D",
@@ -282,8 +316,8 @@ export const PROJECTS: Project[] = [
       }
     ],
     links: [
-      { label: "Watch Prototype", url: "https://youtu.be/_RUn2X7c8N8", type: "youtube" },
-      { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
+      { label: "Play Rubik's Cube", url: "https://github.com/hermedev/Rubiks-Cube-Solver-play.git", type: "webgl" },
+      { label: "Source Code", url: "https://github.com/hermedev/Rubiks-Cube-Solver.git", type: "github" }
     ]
   }
 ];
