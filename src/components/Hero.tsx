@@ -5,12 +5,12 @@ import { LinkedInIcon } from './icons/LinkedInIcon';
 
 interface HeroProps {
   onOpenContact: () => void;
-  onOpenResume: () => void;
+  resumeUrl: string;
   onViewGames?: () => void;
   onNavigateToSection?: (sectionId: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onViewGames }) => (
+export const Hero: React.FC<HeroProps> = ({ onOpenContact, resumeUrl, onViewGames }) => (
   <section id="about" className="relative overflow-hidden border-b border-slate-800 bg-[#080D18] py-16 sm:py-24 lg:py-28">
     <div className="absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#00D5FF]/10 blur-3xl opacity-70" />
     <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.35fr_.65fr] lg:gap-16">
@@ -24,7 +24,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onViewG
         </div>
         <div className="flex flex-wrap gap-3 pt-1">
           {onViewGames ? <button onClick={onViewGames} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#00D5FF] px-5 text-sm font-semibold text-[#06111a] transition-colors hover:bg-[#00a8cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]">Explore my work <ArrowDown className="h-4 w-4" /></button> : null}
-          <button onClick={onOpenResume} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-700 bg-[#0e1625] px-5 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]"><FileText className="h-4 w-4" /> Resume</button>
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-700 bg-[#0e1625] px-5 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]"><FileText className="h-4 w-4" /> Resume</a>
           <button onClick={onOpenContact} className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold text-[#00D5FF] hover:text-[#00a8cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D5FF]">Get in touch <ArrowUpRight className="h-4 w-4" /></button>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-slate-800 pt-5 text-sm text-slate-300">

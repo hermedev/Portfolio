@@ -29,8 +29,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
     const video = project.links.find(l => l.type === 'youtube');
     return <article key={project.id} className="group overflow-hidden rounded-xl border border-slate-800 bg-[#0e1625] transition-shadow hover:shadow-lg hover:shadow-black/30">
       <button onClick={() => onSelectProject(project.id)} aria-label={`Read ${project.title} project details`} className="block w-full cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#00D5FF]">
-        <div className="relative aspect-[16/9] overflow-hidden bg-[#111c2e]">
-          <img src={project.image} alt={`${project.title} gameplay`} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+        <div className={`relative aspect-[16/9] overflow-hidden ${project.image ? 'bg-[#111c2e]' : 'bg-[#111827]'}`}>
+          {project.image && <img src={project.image} alt={`${project.title} logo`} loading="lazy" className={`h-full w-full ${project.id === 'tokyo-ludo' ? 'object-contain' : 'object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100'}`} />}
           <span className="absolute left-4 top-4 rounded-full bg-[#0e1625]/95 px-3 py-1 text-xs font-semibold text-slate-100">{project.category === 'Studio Project' ? 'Studio work' : project.category === 'Prototype' ? 'Prototype' : 'Personal project'}</span>
         </div>
         <div className="space-y-3 p-5 sm:p-6">

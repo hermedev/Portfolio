@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
     genre: "Multiplayer Board Game",
     platforms: ["Mobile", "Multiplayer"],
     techStack: ["Unity", "C#", "Photon Fusion", "Photon PUN", "UI"],
-    image: asset("assets/images/tokyo_ludo_gameplay_1791381401710.jpg"),
+    image: asset("assets/images/tokyo_ludo_logo.png"),
     featured: true,
     overview: "Tokyo Ludo is a multiplayer mobile board game developed at Carina Softlabs Inc. I worked on migrating multiplayer architecture from Photon PUN Master Client to Photon Fusion Shared Mode, including networked state synchronization, session management, and reconnection handling.",
     keyContributions: [
@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
     ],
     links: [
       { label: "Carina Softlabs Inc.", url: "https://carinasoftlabs.com", type: "external" },
-      { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
+      { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.newgameinc.tokyoludo&hl=en_IN", type: "external" }
     ]
   },
   {
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
     genre: "MMORPG / PvP Fantasy",
     platforms: ["PC", "Mobile", "Multiplayer"],
     techStack: ["Unity", "C#", "Mirror", "Photon", "URP", "VFX/SFX"],
-    image: asset("assets/images/warvox_mmorpg_siege_1791381412869.jpg"),
+    image: asset("assets/images/warvox_steam_header.jpg"),
     featured: true,
     overview: "Warvox is a fantasy MMORPG project at Carina Softlabs Inc. I contributed to PvP gameplay features, dungeon-related systems, proximity voice chat integration, and iteration on weapon skills.",
     keyContributions: [
@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
     ],
     links: [
       { label: "Studio Info", url: "https://carinasoftlabs.com", type: "external" },
-      { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
+      { label: "Steam Store", url: "https://store.steampowered.com/app/4206310/Warvox/", type: "external" }
     ]
   },
   {
@@ -127,7 +127,7 @@ export const PROJECTS: Project[] = [
     genre: "3D Open-World Delivery",
     platforms: ["Mobile", "3D Physics"],
     techStack: ["Unity", "C#", "Vehicle Physics", "AI", "NavMesh", "Addressables"],
-    image: asset("assets/images/cheezy_wheelz_delivery_1791381427184.jpg"),
+    image: "",
     featured: true,
     overview: "Cheezy Wheelz is a mobile 3D food delivery game. My work focused on the delivery loop, motorcycle control feel, AI traffic/pedestrian behavior, minimap navigation, and mobile performance improvements.",
     keyContributions: [
@@ -148,8 +148,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     links: [
-      { label: "Studio Showcase", url: "https://carinasoftlabs.com", type: "external" },
-      { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
+      { label: "Studio Showcase", url: "https://carinasoftlabs.com", type: "external" }
     ]
   },
   {
@@ -234,8 +233,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     links: [
-      { label: "Watch Gameplay", url: "https://youtu.be/AHaBcDjm4Qw", type: "youtube" },
-      { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
+      { label: "Watch Gameplay", url: "https://youtu.be/AHaBcDjm4Qw", type: "youtube" }
     ]
   },
   {
@@ -261,8 +259,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     links: [
-      { label: "Watch Gameplay", url: "https://youtu.be/89gjgZfeGvE", type: "youtube" },
-      { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
+      { label: "Watch Gameplay", url: "https://youtu.be/89gjgZfeGvE", type: "youtube" }
     ]
   },
   /*
@@ -289,8 +286,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     links: [
-      { label: "Play on Unity Play", url: "https://play.unity.com/en/games/0000d80e-5106-460c-a98c-5f703e5e8348/brickbreacker", type: "unityplay" },
-      { label: "GitHub Profile", url: "https://github.com/hermedev", type: "github" }
+      { label: "Play on Unity Play", url: "https://play.unity.com/en/games/0000d80e-5106-460c-a98c-5f703e5e8348/brickbreacker", type: "unityplay" }
     ]
   },
   */

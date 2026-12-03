@@ -4,11 +4,11 @@ import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
 interface NavbarProps {
   activeView: 'about' | 'games';
   onSelectView: (view: 'about' | 'games', scrollToId?: string) => void;
-  onOpenResume: () => void;
+  resumeUrl: string;
   onOpenContact: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeView, onSelectView, onOpenResume, onOpenContact }) => {
+export const Navbar: React.FC<NavbarProps> = ({ activeView, onSelectView, resumeUrl, onOpenContact }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = (view: 'about' | 'games', id?: string) => { onSelectView(view, id); setMenuOpen(false); };
   return (
@@ -24,7 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, onSelectView, onOpen
           <button onClick={() => navigate('about', 'contact')} className="text-sm text-slate-300 hover:text-slate-100">Contact</button>
         </nav>
         <div className="hidden items-center gap-2 md:flex">
-          <button onClick={onOpenResume} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 px-3.5 text-sm font-medium text-slate-200 hover:bg-[#0e1625]"><FileText className="h-4 w-4" />Resume</button>
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 px-3.5 text-sm font-medium text-slate-200 hover:bg-[#0e1625]"><FileText className="h-4 w-4" />Resume</a>
           <button onClick={onOpenContact} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#00D5FF] px-4 text-sm font-semibold text-[#06111a] hover:bg-[#00a8cc]">Let’s talk <ArrowUpRight className="h-4 w-4" /></button>
         </div>
         <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:bg-[#0e1625] md:hidden">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, onSelectView, onOpen
         <button onClick={() => navigate('games')} className="block min-h-11 w-full rounded-lg px-3 text-left text-sm font-medium text-slate-200 hover:bg-[#0e1625]">Projects</button>
         <button onClick={() => navigate('about', 'experience')} className="block min-h-11 w-full rounded-lg px-3 text-left text-sm font-medium text-slate-200 hover:bg-[#0e1625]">Experience</button>
         <button onClick={() => navigate('about', 'contact')} className="block min-h-11 w-full rounded-lg px-3 text-left text-sm font-medium text-slate-200 hover:bg-[#0e1625]">Contact</button>
-        <div className="flex gap-2 pt-2"><button onClick={() => { setMenuOpen(false); onOpenResume(); }} className="min-h-11 flex-1 rounded-lg border border-slate-700 text-sm font-medium text-slate-200">Resume</button><button onClick={() => { setMenuOpen(false); onOpenContact(); }} className="min-h-11 flex-1 rounded-lg bg-[#00D5FF] text-sm font-semibold text-[#06111a]">Let’s talk</button></div>
+        <div className="flex gap-2 pt-2"><a href={resumeUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-slate-700 text-sm font-medium text-slate-200">Resume</a><button onClick={() => { setMenuOpen(false); onOpenContact(); }} className="min-h-11 flex-1 rounded-lg bg-[#00D5FF] text-sm font-semibold text-[#06111a]">Let’s talk</button></div>
       </nav>}
     </header>
   );
