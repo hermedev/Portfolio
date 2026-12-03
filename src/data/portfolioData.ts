@@ -353,12 +353,10 @@ export const WORK_HISTORY: Experience[] = [
     period: "November 2024 - August 2026",
     location: "Indore, India",
     type: "Work",
-    summary: "Worked as a Unity Game Developer on commercial mobile, multiplayer, and 3D gameplay projects.",
+    summary: "Developed gameplay features for commercial Unity titles across multiplayer, mobile, and 3D projects.",
     achievements: [
-      "Contributed to Photon multiplayer work on Tokyo Ludo, including turn flow, sync issues, and migration tasks.",
-      "Worked on PvP, dungeon, proximity voice, and skill-balancing features for Warvox.",
-      "Built delivery gameplay, vehicle-control tuning, AI traffic, and GPS/minimap features for Cheezy Wheelz.",
-      "Used object pooling, Addressables, and scene optimization for mobile performance."
+      "Built and maintained gameplay systems spanning multiplayer sessions, combat, and vehicle-based delivery.",
+      "Improved reliability and mobile performance through network debugging, object pooling, Addressables, and scene optimization."
     ],
     technologies: ["Unity", "C#", "Photon Fusion", "Photon PUN", "Mirror", "URP", "Addressables", "NavMesh"]
   },
@@ -368,11 +366,9 @@ export const WORK_HISTORY: Experience[] = [
     period: "2023 - 2024",
     location: "Trivandrum, India",
     type: "Course",
-    summary: "Hands-on game development training focused on Unity, C# scripting, and playable prototypes.",
+    summary: "Practical Unity and C# training through gameplay programming and prototype development.",
     achievements: [
-      "Practiced 2D and 3D gameplay programming, Unity workflows, and game-development math.",
-      "Built playable prototypes including 2048 WebGL, 2D platformers, and parking simulators.",
-      "Strengthened problem-solving through data structures, algorithms, and code reviews."
+      "Built 2D and 3D prototypes, including a playable 2048 WebGL game."
     ],
     technologies: ["Unity", "C#", "OOP", "Data Structures", "2D/3D Physics", "WebGL"]
   },
