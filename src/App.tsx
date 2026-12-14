@@ -13,6 +13,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { VideoModal } from './components/VideoModal';
+import { NeonRelay } from './components/NeonRelay';
 import { MIDHUN_INFO, PROJECTS } from './data/portfolioData';
 import { Mail } from 'lucide-react';
 
@@ -97,6 +98,9 @@ export default function App() {
               onViewGames={() => handleSelectView('games')}
               onNavigateToSection={(id) => handleSelectView('about', id)}
             />
+
+            {/* Playable creative showcase */}
+            <NeonRelay />
 
             {/* Featured Games Teaser */}
             <ProjectsSection

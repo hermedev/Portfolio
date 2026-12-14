@@ -1,8 +1,18 @@
+export interface ProjectProgress {
+  percent: number;
+  phase: string;
+  completed: string[];
+  inProgress: string[];
+  planned: string[];
+  buildNote?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
-  category: 'Studio Project' | 'Indie / WebGL' | 'Prototype';
+  category: 'Studio Project' | 'Indie / WebGL' | 'Indie Game' | 'Prototype';
   company?: string;
+  status?: 'Released' | 'In Development';
   tagline: string;
   genre: string;
   platforms: string[];
@@ -11,6 +21,8 @@ export interface Project {
   featured: boolean;
   overview: string;
   keyContributions: string[];
+  progress?: ProjectProgress;
+  screenshots?: { src: string; alt: string; caption: string }[];
   architectureHighlights: {
     title: string;
     description: string;
@@ -18,7 +30,7 @@ export interface Project {
   links: {
     label: string;
     url: string;
-    type: 'webgl' | 'youtube' | 'github' | 'unityplay' | 'external';
+    type: 'webgl' | 'youtube' | 'github' | 'unityplay' | 'download' | 'external';
   }[];
 }
 
@@ -34,6 +46,14 @@ export interface Experience {
 }
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
+/**
+ * Morris Arena playable build.
+ * Paste your Google Drive share link here and make sure the file is set to
+ * "Anyone with the link can view". While this is empty, the download button
+ * is hidden so visitors never hit a dead link.
+ */
+const MORRIS_ARENA_BUILD_URL = 'https://drive.google.com/file/d/1JrHTBVOzSU0dsFni-iZQPORfLc9RsY1k/view?usp=sharing';
 
 export const MIDHUN_INFO = {
   name: "Midhun Babu B",
@@ -149,6 +169,87 @@ export const PROJECTS: Project[] = [
     ],
     links: [
       { label: "Studio Showcase", url: "https://carinasoftlabs.com", type: "external" }
+    ]
+  },
+  {
+    id: "morris-arena",
+    title: "Morris Arena",
+    category: "Indie Game",
+    status: "In Development",
+    tagline: "A modern arena for the whole Morris family: seven variants, heuristic bot AI, pass & play, and Photon Fusion online matches.",
+    genre: "Strategy Board Game",
+    platforms: ["Android", "Mobile", "Online Multiplayer"],
+    techStack: ["Unity 6", "C#", "UI Toolkit", "Photon Fusion 2", "Firebase", "DOTween"],
+    image: asset("assets/midhun/morris_arena_cover.jpg"),
+    featured: true,
+    overview: "Morris Arena is a cross-platform Morris board game built in Unity 6 around one data-driven rules engine. Seven variants, from Three Men's Morris to Twelve Men's Morris, each load their own board layout and rule set from ScriptableObjects. Players can share a device, take on a heuristic bot at three difficulties, or play real-time online matches over Photon Fusion 2. Firebase handles accounts and cloud data, and the project is now in an active polish pass toward a store-ready build.",
+    keyContributions: [
+      "Designed and built the variant rules engine, mill detection, capture protection, and draw detection systems.",      "Implemented placement, movement, and flying phases across seven board configurations.",
+      "Built the bot AI with variant-aware heuristics and Easy, Medium, and Hard difficulty tuning.",
+      "Integrated Photon Fusion 2 rooms, room codes, host migration, and session reconnection.",
+      "Built the UI Toolkit screen flow for menu, variant select, lobbies, HUD, and match results."
+    ],
+    screenshots: [
+      {
+        src: asset("assets/midhun/morris_screen_home.jpg"),
+        alt: "Morris Arena home screen showing the battle arena, bot practice, friends, local 2 players, and daily tactic",
+        caption: "Battle hub"
+      },
+      {
+        src: asset("assets/midhun/morris_screen_boards.jpg"),
+        alt: "Morris Arena choose board screen listing Seven, Nine, Ten, and Twelve Men's Morris with point and piece counts",
+        caption: "Seven variants"
+      },
+      {
+        src: asset("assets/midhun/morris_screen_match.jpg"),
+        alt: "Morris Arena puzzle match in progress with blue and red pieces, task banner, and hint controls",
+        caption: "Puzzle match"
+      }
+    ],
+    progress: {
+      percent: 72,
+      phase: "Core game and online play are working — polishing audio, settings, and visual feedback.",
+      completed: [
+        "Seven Morris variants with a shared data-driven rules engine",
+        "Placement, movement, flying, mills, captures, and draw detection",
+        "Bot AI with three difficulty levels",
+        "Local pass & play and Photon Fusion 2 online rooms",
+        "Account sign-in, wallet, friends, leaderboard, and daily tactics"
+      ],
+      inProgress: [
+        "Audio manager for placement, mill, capture, and UI sounds",
+        "Settings and pause menu panels",
+        "Saving unlocks, stats, and preferences between sessions"
+      ],
+      planned: [
+        "Final FX pass: mill glow, capture trails, victory bursts",
+        "Reconnection and disconnect overlays",
+        "Store-ready build polish and localization"
+      ],
+      buildNote: "Android playtest build (APK). Download it on an Android phone, allow install from unknown sources, then run the APK. Online play needs an internet connection; bot matches work offline."
+    },
+    architectureHighlights: [
+      {
+        title: "Data-Driven Variants",
+        description: "Each variant is a BoardConfiguration plus VariantRules ScriptableObject, so board layout, piece counts, and mill rules are configured rather than hard-coded per mode."
+      },
+      {
+        title: "Mill & Capture Resolution",
+        description: "MillDetector finds completed mills and CaptureManager applies mill protection rules, while DrawDetector hashes board state for threefold repetition and move-limit draws."
+      },
+      {
+        title: "Networked Match Flow",
+        description: "PhotonNetworkManager handles room codes, public lobbies, and host migration, while NetworkedBoardState synchronizes placements, moves, captures, and piece counts."
+      },
+      {
+        title: "UI Toolkit Screen Flow",
+        description: "Screens are UXML panels loaded at runtime with a shared USS theme and a back-stack router; DOTween's UI Toolkit module drives panel and result transitions."
+      }
+    ],
+    links: [
+      ...(MORRIS_ARENA_BUILD_URL
+        ? [{ label: "Download playtest APK", url: MORRIS_ARENA_BUILD_URL, type: "download" as const }]
+        : [])
     ]
   },
   {
