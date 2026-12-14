@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @layer base {
   :root {
@@ -23,92 +23,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
-
-.neon-relay-board {
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 50% 100%, rgba(11, 93, 126, .25), transparent 55%),
-    linear-gradient(180deg, #071322 0%, #0a1020 56%, #080d18 100%);
-}
-.relay-sun {
-  position: absolute;
-  z-index: -2;
-  width: min(34vw, 20rem);
-  aspect-ratio: 1;
-  left: 50%;
-  top: 68%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 213, 255, .14), rgba(0, 213, 255, .035) 48%, transparent 70%);
-}
-.relay-horizon {
-  position: absolute;
-  z-index: -1;
-  inset: 42% -10% 0;
-  background: linear-gradient(180deg, transparent, rgba(0, 213, 255, .04));
-  border-top: 1px solid rgba(0, 213, 255, .18);
-}
-.relay-grid {
-  position: absolute;
-  z-index: -1;
-  inset: 42% -30% -105%;
-  transform: perspective(240px) rotateX(58deg);
-  transform-origin: top center;
-  background-image:
-    linear-gradient(rgba(0, 213, 255, .15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 213, 255, .15) 1px, transparent 1px);
-  background-size: 42px 30px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,.85), transparent 90%);
-}
-.relay-scanline {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .16;
-  background: repeating-linear-gradient(transparent 0 3px, rgba(147, 228, 255, .12) 4px);
-}
-.relay-orb {
-  width: 18px;
-  height: 18px;
-  transform: translate(-50%, -50%) rotate(45deg);
-  border: 1px solid rgba(113, 241, 255, .8);
-  background: rgba(0, 213, 255, .16);
-  box-shadow: 0 0 12px rgba(0, 213, 255, .7), inset 0 0 8px rgba(0, 213, 255, .55);
-  animation: relay-pulse 1.8s ease-in-out infinite alternate;
-}
-.relay-orb span {
-  position: absolute;
-  inset: 4px;
-  background: #a7f3ff;
-  box-shadow: 0 0 9px #00d5ff;
-}
-.relay-player {
-  width: 24px;
-  height: 32px;
-  transform: translate(-50%, -50%);
-  border: 1px solid #a5f3fc;
-  border-radius: 9px 9px 6px 6px;
-  background: linear-gradient(145deg, #ecfeff, #22d3ee 45%, #087caa);
-  box-shadow: 0 0 18px rgba(0, 213, 255, .85), 0 9px 24px rgba(0, 213, 255, .25);
-  transition: left 120ms ease-out, top 120ms ease-out;
-}
-.relay-player::before {
-  content: '';
-  position: absolute;
-  left: 6px;
-  top: 7px;
-  width: 10px;
-  height: 4px;
-  border-radius: 5px;
-  background: #082033;
-  box-shadow: 0 0 5px #00141f;
-}
-@keyframes relay-pulse {
-  from { opacity: .72; box-shadow: 0 0 8px rgba(0, 213, 255, .55), inset 0 0 6px rgba(0, 213, 255, .4); }
-  to { opacity: 1; box-shadow: 0 0 20px rgba(0, 213, 255, .9), inset 0 0 12px rgba(0, 213, 255, .8); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .relay-orb { animation: none; }
-  .relay-player { transition: none; }
 }
